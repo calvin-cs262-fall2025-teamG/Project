@@ -182,6 +182,18 @@ Jacob:
 - Created client script to interact with supabase database
 - Created database edge function to handle database data
 
+## Milestone Three
+Jacob:
+- Complete
+  - Bought domain and set up SMTP provider 
+  - Finalized Supabase backend
+
+- Working
+  - Expand tests to cover app workflows
+
+# Development Process
+Finalized Supabase backend, and completed migration from Azure.
+
 ## Conclusion
 
 Hey, Neighbor! has laid the groundwork last year for its transition from a Calvin-only campus app to a community-based borrowing platform serving churches, neighborhoods, schools, and other trusted groups. The completed open account system and hardened route authentication provide the secure base that all of this year's remaining features build upon.
