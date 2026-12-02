@@ -177,21 +177,73 @@ The goal is to finish the remaining community and profile workflows by January. 
 
 The most recent demo includes these flows:
 
-1. A new or returning user creates an account or logs in and can recover a password through the forgot-password and reset-password screens.
+1. A new or returning user creates an account or logs in.
 2. A user browses items, searches by text and category, opens item details, bookmarks items, and lists, edits, or deletes a listing.
 3. A user opens Discover to search items and communities, creates a community, or requests membership in an existing community.
 4. An Owner or Admin opens community information to review member requests and manage members according to role permissions.
 5. Community and direct conversations let users coordinate borrowing and pickup after identifying an item or need.
 
-The app interface at Milestone 3 is represented by the models and screenshots below:
+The app interface at Milestone 3 is represented by a walkthrough following Jamie, a member of several communities, with Alex and Morgan as other neighbors.
 
-![Updated UI model](../UI_Documents/ui_new.png)
+#### Getting started
 
-*Updated UI model showing the application layout and navigation.*
+New users see a short welcome, then log in or create an account.
 
-![UI model](../UI_Documents/ui_model.png)
+| Welcome | Log in | Sign up |
+|---|---|---|
+| ![](demo/01-welcome.jpg) | ![](demo/02-login.jpg) | ![](demo/02b-signup.jpg) |
 
-*Earlier application model retained to show progression from initial wireframes to the implemented interface.*
+#### Finding things to borrow
+
+Home shows items from all of your communities, and you can switch to a single community from the dropdown. Discover lets you search items and communities, browse by category, and request to join new communities.
+
+| Home | Switching communities | Discover |
+|---|---|---|
+| ![](demo/03-home.jpg) | ![](demo/04-community-picker.jpg) | ![](demo/05-discover.jpg) |
+
+| Search and request to join |
+|---|
+| ![](demo/05b-search-join.jpg) |
+
+#### Borrowing an item
+
+Jamie finds Alex's drill and taps Request to Borrow. That opens a chat with Alex with the request pinned at the top, and the request page shows where it stands.
+
+| Item details | Request opens a chat | Request status |
+|---|---|---|
+| ![](demo/06-item-details.jpg) | ![](demo/07-request-chat.jpg) | ![](demo/08-request-status.jpg) |
+
+#### Lending an item
+
+When Morgan asks to borrow Jamie's folding chairs, Jamie can approve or decline. Once approved, the item shows as borrowed until Jamie marks it returned.
+
+| Incoming request | Approved and lent out |
+|---|---|
+| ![](demo/11a-lender-requests.jpg) | ![](demo/11b-lender-approved.jpg) |
+
+#### Communities
+
+Anyone can start a community and becomes its owner. Owners and admins see join requests and can approve or decline them, and owners can manage members.
+
+| Community info | Creating a community | Owner sees a join request |
+|---|---|---|
+| ![](demo/09-community-info.jpg) | ![](demo/10-create-community.jpg) | ![](demo/14a-join-requests.jpg) |
+
+| Member added |
+|---|
+| ![](demo/14b-member-approved.jpg) |
+
+#### Chats, listing, and profile
+
+Each community has a group chat, and neighbors can message each other directly. Listing an item takes a photo, name, category, description, and the communities to share it with.
+
+| Chats | Community group chat | Listing an item |
+|---|---|---|
+| ![](demo/12-chats.jpg) | ![](demo/13-community-chat.jpg) | ![](demo/16-list-item.jpg) |
+
+| Profile |
+|---|
+| ![](demo/15-profile.jpg) |
 
 ### Accomplishments
 
@@ -209,7 +261,7 @@ The project is progressing from isolated feature demonstrations toward a complet
 
 ## Milestone-Specific Section
 
-Since Milestone 2, we added password recovery, community creation and discovery, and Owner/Admin moderation tools while expanding automated test coverage across authentication and community workflows. The project is progressing toward its success criteria: core account, browsing, listing, membership, and moderation flows are implemented, and the remaining work is integration, validation, and finishing the less-complete chat/profile flows.
+Since Milestone 2: we added password recovery, community creation and discovery, and Owner/Admin moderation tools while expanding automated test coverage across authentication and community workflows. The project is progressing toward its success criteria: core account, browsing, listing, membership, and moderation flows are implemented, and the remaining work is integration, validation, expanding tests to cover app workflows, and finishing the less-complete chat/profile flows. We also bought a domain and set up an SMTP email provider, finalized the Supabase backend and completed the migration from Azure.
 
 ## Milestone Two
 
@@ -239,6 +291,8 @@ A visible implementation was the Supabase API integration in the client, which a
 - Browse items
 - List an item
 - Chat and bookmark
+- Request, approve, and return an item
+- Create a community and approve join requests
 
 **Accomplishments:**
 
