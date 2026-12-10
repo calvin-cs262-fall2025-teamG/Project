@@ -279,6 +279,12 @@
         border: 1px solid rgb(41 39 31 / 18%);
       }
 
+      .hero-visual img.hero-logo {
+        object-fit: contain;
+        background: #fff;
+        padding: 8%;
+      }
+
       .visual-caption {
         display: flex;
         align-items: baseline;
@@ -808,13 +814,14 @@
         </div>
         <figure class="hero-visual">
           <img
-            src="UI_Documents/UI_model_draft2.jpg"
-            alt="Project roadmap showing communities added today and live user testing next"
+            class="hero-logo"
+            src="logo.png"
+            alt="Hey, Neighbor! logo: a house and tree inside a speech bubble"
             fetchpriority="high"
           />
           <figcaption class="visual-caption">
-            <strong>Where we are headed</strong>
-            <span>Communities added · live user testing next</span>
+            <strong>Hey, Neighbor!</strong>
+            <span>Need it? A neighbor's got it.</span>
           </figcaption>
         </figure>
       </section>
