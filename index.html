@@ -8,7 +8,7 @@
       content="Hey, Neighbor! is a free community borrowing app that helps neighbors share useful things and build trust."
     />
     <meta name="theme-color" content="#f6f2e9" />
-    <title>Hey, Neighbor! | Borrow a little closer</title>
+    <title>Hey, Neighbor! | Need it? A neighbor's got it.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -393,6 +393,39 @@
         color: var(--muted);
         font-size: 13px;
       }
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px;
+        border-top: 1px solid var(--line);
+      }
+
+      .roadmap article {
+        padding: 18px 0 22px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .roadmap-label {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .roadmap h3 {
+        margin: 10px 0;
+        font-family: var(--serif);
+        font-size: 29px;
+        font-weight: 400;
+      }
+
+      .roadmap p {
+        max-width: 490px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
 
       .team-grid {
         display: grid;
@@ -759,7 +792,8 @@
 
         .principles,
         .team-grid,
-        .materials-grid {
+        .materials-grid,
+        .roadmap {
           grid-template-columns: 1fr;
         }
 
@@ -811,6 +845,7 @@
         <a href="#vision">Vision</a>
         <a href="#team">Team</a>
         <a href="#code">Code</a>
+        <a href="#progress">Progress</a>
         <a href="#materials">Materials</a>
         <a class="nav-cta" href="#report">Project report</a>
       </nav>
@@ -820,10 +855,10 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">A community borrowing project</p>
-          <h1 id="hero-title">Borrow a little <span>closer.</span></h1>
+          <h1 id="hero-title">Need it? A neighbor's <span>got it.</span></h1>
           <p class="hero-copy">
-            A free way for neighbors to share the useful things they already own,
-            build trust, and make less go to waste.
+            Community creation, item sharing, and neighbor-to-neighbor messaging.
+            The next step is putting the experience in front of real users.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#vision">Meet the project</a>
@@ -832,13 +867,13 @@
         </div>
         <figure class="hero-visual">
           <img
-            src="UI_Documents/ui_new.png"
-            alt="Hey, Neighbor! interface concept showing item discovery and a conversation in a neighborhood community"
+            src="UI_Documents/UI_model_draft2.jpg"
+            alt="Project roadmap comparing the original Calvin Campus app with community sharing today and planned church user testing"
             fetchpriority="high"
           />
           <figcaption class="visual-caption">
-            <strong>From campus sharing to community borrowing</strong>
-            <span>Interface direction · Milestone 3</span>
+            <strong>Where we are headed</strong>
+            <span>Current features and planned user testing</span>
           </figcaption>
         </figure>
       </section>
@@ -871,7 +906,9 @@
                 approachable way to discover local items, form or join a group,
                 and arrange borrowing human to human. By making sharing easier
                 than another purchase, Hey, Neighbor! can save money, reduce
-                waste, and help neighbors connect in the process.
+                waste, and help neighbors connect in the process. Today, the
+                project centers on community creation, item listing, and
+                messaging, with user testing as the next milestone.
               </p>
             </div>
             <aside class="vision-aside">
@@ -885,19 +922,54 @@
           </div>
           <div class="principles" aria-label="Project principles">
             <article>
-              <span class="principle-number">01 / ACCESS</span>
-              <h3>Free to share</h3>
-              <p>No platform fees or rental transactions between neighbors.</p>
+              <span class="principle-number">01 / CARE FOR OTHERS</span>
+              <h3>Human to human</h3>
+              <p>Make it easier for people to help one another directly.</p>
             </article>
             <article>
-              <span class="principle-number">02 / TRUST</span>
-              <h3>Community first</h3>
-              <p>Membership and role-based tools help groups look after their space.</p>
+              <span class="principle-number">02 / STEWARDSHIP</span>
+              <h3>Reduce waste</h3>
+              <p>Share what already exists and push back against unnecessary consumption.</p>
             </article>
             <article>
-              <span class="principle-number">03 / STEWARDSHIP</span>
-              <h3>Use what we have</h3>
-              <p>Borrowing makes underused household and outdoor items useful again.</p>
+              <span class="principle-number">03 / JUSTICE & TRANSPARENCY</span>
+              <h3>Clear roles, secure data</h3>
+              <p>Defined user roles and careful data management support community trust.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="progress" aria-labelledby="progress-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Where we are headed</p>
+              <h2 id="progress-title">Build it with the community.</h2>
+            </div>
+            <p>
+              The current milestone is about making the core sharing workflow
+              work; the next is learning how it works for people outside the team.
+            </p>
+          </div>
+          <div class="roadmap">
+            <article>
+              <span class="roadmap-label">Today · In progress</span>
+              <h3>Communities, listings, messaging</h3>
+              <p>
+                Members can create communities, list items, and message one another
+                to coordinate sharing. These are the core flows the team is bringing
+                together and preparing to validate.
+              </p>
+            </article>
+            <article>
+              <span class="roadmap-label">Next · User testing</span>
+              <h3>Feedback from a local church</h3>
+              <p>
+                Professor Norman's wife and members of her church are the planned
+                first testers. Their feedback will help the team identify usability
+                issues and decide what to improve next.
+              </p>
             </article>
           </div>
         </div>
@@ -1098,7 +1170,7 @@
                   loading="lazy"
                 />
               </a>
-              <figcaption>Design transition from campus sharing to broader communities.</figcaption>
+                <figcaption>Project roadmap: community sharing today and church user testing next.</figcaption>
             </figure>
           </div>
         </div>
