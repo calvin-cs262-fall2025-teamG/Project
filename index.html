@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hey, Neighbor! is a free community borrowing app that helps neighbors share useful things and build trust."
+    />
+    <meta name="theme-color" content="#f6f2e9" />
+    <title>Hey, Neighbor! | Borrow a little closer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f2e9;
+        --paper-deep: #ebe4d6;
+        --ink: #29271f;
+        --muted: #69665d;
+        --orange: #e85d2a;
+        --orange-dark: #b94118;
+        --green: #2f684d;
+        --green-pale: #dce8dd;
+        --blue-pale: #dce9ec;
+        --line: #d8d1c4;
+        --white: #fffdf8;
+        --serif: "DM Serif Display", Georgia, serif;
+        --sans: "DM Sans", "Helvetica Neue", sans-serif;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        scroll-behavior: smooth;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        line-height: 1.6;
+        background-color: var(--paper);
+        background-image: radial-gradient(#d2cabb 0.65px, transparent 0.65px);
+        background-size: 18px 18px;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 4px;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 20;
+        top: 8px;
+        left: 8px;
+        padding: 10px 14px;
+        color: var(--white);
+        background: var(--ink);
+        transform: translateY(-160%);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: min(1240px, calc(100% - 64px));
+        min-height: 88px;
+        margin: 0 auto;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--orange);
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(14px, 2.4vw, 32px);
+        flex-wrap: wrap;
+      }
+
+      .site-nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        transition: color 160ms ease;
+      }
+
+      .site-nav a:hover {
+        color: var(--orange-dark);
+      }
+
+      .site-nav .nav-cta {
+        padding: 9px 15px;
+        border: 1px solid var(--ink);
+        border-radius: 3px;
+        color: var(--ink);
+      }
+
+      .site-nav .nav-cta:hover {
+        color: var(--white);
+        background: var(--ink);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .hero,
+      .section-inner {
+        width: min(1240px, calc(100% - 64px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 660px;
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        align-items: center;
+        gap: clamp(38px, 6vw, 88px);
+        padding: 68px 0 84px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 18px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 25px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.12;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin-bottom: 22px;
+        font-family: var(--serif);
+        font-size: clamp(56px, 7vw, 94px);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      h1 span {
+        color: var(--orange);
+      }
+
+      .hero-copy {
+        max-width: 520px;
+        margin-bottom: 29px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 17px;
+        border: 1px solid var(--ink);
+        border-radius: 3px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition:
+          transform 160ms ease,
+          background-color 160ms ease,
+          color 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        border-color: var(--orange);
+        color: var(--white);
+        background: var(--orange);
+      }
+
+      .button-primary:hover {
+        border-color: var(--orange-dark);
+        background: var(--orange-dark);
+      }
+
+      .button-secondary:hover {
+        color: var(--white);
+        background: var(--ink);
+      }
+
+      .hero-visual {
+        position: relative;
+        padding: 22px;
+        border: 1px solid var(--ink);
+        background: #f5dfc9;
+        box-shadow: 12px 12px 0 var(--green-pale);
+        animation: arrive 700ms both;
+      }
+
+      .hero-visual img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border: 1px solid rgb(41 39 31 / 18%);
+      }
+
+      .visual-caption {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 14px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .visual-caption strong {
+        color: var(--ink);
+        font-size: 12px;
+      }
+
+      .section {
+        padding: 104px 0;
+      }
+
+      .section-paper {
+        background: var(--white);
+      }
+
+      .section-green {
+        background: var(--green-pale);
+      }
+
+      .section-blue {
+        background: var(--blue-pale);
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 0.65fr) minmax(280px, 0.35fr);
+        align-items: end;
+        gap: 32px;
+        margin-bottom: 48px;
+      }
+
+      .section-heading h2 {
+        max-width: 700px;
+        margin-bottom: 0;
+        font-family: var(--serif);
+        font-size: clamp(38px, 5vw, 62px);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      .section-heading > p {
+        max-width: 410px;
+        margin-bottom: 2px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .vision-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: clamp(36px, 8vw, 110px);
+      }
+
+      .vision-copy p {
+        max-width: 690px;
+        margin-bottom: 20px;
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      .vision-aside {
+        align-self: start;
+        padding: 22px 0 22px 25px;
+        border-left: 2px solid var(--orange);
+      }
+
+      .vision-aside strong {
+        display: block;
+        margin-bottom: 9px;
+        font-size: 13px;
+      }
+
+      .vision-aside p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+        margin-top: 64px;
+        padding-top: 25px;
+        border-top: 1px solid var(--line);
+      }
+
+      .principle-number {
+        color: var(--orange-dark);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .principles h3 {
+        margin: 8px 0;
+        font-family: var(--serif);
+        font-size: 25px;
+        font-weight: 400;
+      }
+
+      .principles p {
+        max-width: 330px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 36px;
+        border-top: 1px solid var(--line);
+      }
+
+      .team-member {
+        padding: 25px 0 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .member-topline {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 15px;
+      }
+
+      .member-mark {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--green);
+        background: var(--green-pale);
+        font-family: var(--serif);
+        font-size: 20px;
+      }
+
+      .team-member:nth-child(2) .member-mark {
+        color: var(--orange-dark);
+        background: #f5dfc9;
+      }
+
+      .team-member:nth-child(3) .member-mark {
+        color: #355e6b;
+        background: var(--blue-pale);
+      }
+
+      .team-member h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+
+      .member-role {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .team-member > p {
+        min-height: 100px;
+        margin: 0 0 25px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(30px, 7vw, 90px);
+        align-items: start;
+      }
+
+      .work-copy h2 {
+        max-width: 520px;
+        margin-bottom: 18px;
+        font-family: var(--serif);
+        font-size: clamp(40px, 5vw, 62px);
+        font-weight: 400;
+      }
+
+      .work-copy > p {
+        max-width: 490px;
+        color: var(--muted);
+      }
+
+      .tech-list {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tech-list li {
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: var(--white);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .resource-list {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+        list-style: none;
+      }
+
+      .resource-list li {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .resource-link {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 20px;
+        padding: 17px 0;
+        text-decoration: none;
+      }
+
+      .resource-link strong {
+        font-size: 15px;
+      }
+
+      .resource-link span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .resource-link::after {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        color: var(--orange-dark);
+        content: "↗";
+        font-size: 19px;
+      }
+
+      .resource-link:hover strong {
+        color: var(--orange-dark);
+      }
+
+      .materials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 30px;
+        border-top: 1px solid #c5d5d7;
+      }
+
+      .material {
+        padding: 22px 0 0;
+        border-bottom: 1px solid #c5d5d7;
+      }
+
+      .material-label {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .material h3 {
+        margin: 12px 0 8px;
+        font-family: var(--serif);
+        font-size: 24px;
+        font-weight: 400;
+      }
+
+      .material p {
+        min-height: 58px;
+        margin-bottom: 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        color: var(--orange-dark);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      .text-link:hover {
+        color: var(--ink);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .gallery figure {
+        margin: 0;
+      }
+
+      .gallery figure:first-child {
+        grid-row: span 2;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .gallery figcaption {
+        padding-top: 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .department-band {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 32px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .department-band p {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 24px;
+      }
+
+      .department-band a {
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+        text-underline-offset: 4px;
+      }
+
+      .site-footer {
+        padding: 24px 0 36px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        width: min(1240px, calc(100% - 64px));
+        margin: 0 auto;
+      }
+
+      .footer-inner p {
+        margin: 0;
+      }
+
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 850px) {
+        .hero {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          gap: 42px;
+          padding-top: 68px;
+        }
+
+        .hero-visual {
+          max-width: 700px;
+        }
+
+        .section-heading,
+        .vision-grid,
+        .work-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-heading {
+          align-items: start;
+          gap: 16px;
+        }
+
+        .section-heading > p {
+          max-width: 560px;
+        }
+
+        .team-member > p,
+        .material p {
+          min-height: unset;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .site-header,
+        .hero,
+        .section-inner,
+        .footer-inner {
+          width: min(100% - 36px, 1240px);
+        }
+
+        .site-header {
+          min-height: 74px;
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          gap: 10px;
+          padding: 14px 0;
+        }
+
+        .site-nav {
+          justify-content: flex-start;
+          gap: 8px 17px;
+        }
+
+        .site-nav a {
+          font-size: 11px;
+        }
+
+        .site-nav .nav-cta {
+          padding: 4px 9px;
+        }
+
+        .hero {
+          padding-top: 52px;
+          padding-bottom: 68px;
+        }
+
+        h1 {
+          font-size: clamp(54px, 16vw, 76px);
+        }
+
+        .hero-copy {
+          font-size: 15px;
+        }
+
+        .hero-visual {
+          padding: 10px;
+          box-shadow: 7px 7px 0 var(--green-pale);
+        }
+
+        .visual-caption {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 3px;
+        }
+
+        .section {
+          padding: 72px 0;
+        }
+
+        .section-heading {
+          margin-bottom: 32px;
+        }
+
+        .principles,
+        .team-grid,
+        .materials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .principles {
+          gap: 24px;
+          margin-top: 40px;
+        }
+
+        .team-grid,
+        .materials-grid {
+          gap: 0;
+        }
+
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery figure:first-child {
+          grid-row: auto;
+        }
+
+        .department-band,
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Hey, Neighbor! home">
+        <span class="brand-mark" aria-hidden="true">HN</span>
+        <span>Hey, Neighbor!</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#vision">Vision</a>
+        <a href="#team">Team</a>
+        <a href="#code">Code</a>
+        <a href="#materials">Materials</a>
+        <a class="nav-cta" href="#report">Project report</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">A community borrowing project</p>
+          <h1 id="hero-title">Borrow a little <span>closer.</span></h1>
+          <p class="hero-copy">
+            A free way for neighbors to share the useful things they already own,
+            build trust, and make less go to waste.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#vision">Meet the project</a>
+            <a class="button button-secondary" href="#materials">View presentation</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img
+            src="UI_Documents/ui_new.png"
+            alt="Hey, Neighbor! interface concept showing item discovery and a conversation in a neighborhood community"
+            fetchpriority="high"
+          />
+          <figcaption class="visual-caption">
+            <strong>From campus sharing to community borrowing</strong>
+            <span>Interface direction · Milestone 3</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section section-paper" id="vision" aria-labelledby="vision-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The vision</p>
+              <h2 id="vision-title">A useful thing, shared close to home.</h2>
+            </div>
+            <p>
+              More than a listing board: a practical tool for the relationships
+              that already make a community feel like home.
+            </p>
+          </div>
+          <div class="vision-grid">
+            <div class="vision-copy">
+              <p>
+                Hey, Neighbor! helps people in churches, neighborhoods, schools,
+                and other trusted groups borrow and lend items they only need
+                once in a while: a drill for a weekend project, a tent for a
+                camping trip, or an extra kitchen appliance. Instead of buying
+                another seldom-used item, members can find what their community
+                already has and coordinate directly with its owner.
+              </p>
+              <p>
+                We are building on a campus-sharing app and widening its reach
+                to communities people choose and trust. The goal is a free,
+                approachable way to discover local items, form or join a group,
+                and arrange borrowing human to human. By making sharing easier
+                than another purchase, Hey, Neighbor! can save money, reduce
+                waste, and help neighbors connect in the process.
+              </p>
+            </div>
+            <aside class="vision-aside">
+              <strong>Our point of view</strong>
+              <p>
+                Trust is not a feature to automate. The app helps people find
+                each other; members make the agreements, decide what feels
+                comfortable, and build the relationships themselves.
+              </p>
+            </aside>
+          </div>
+          <div class="principles" aria-label="Project principles">
+            <article>
+              <span class="principle-number">01 / ACCESS</span>
+              <h3>Free to share</h3>
+              <p>No platform fees or rental transactions between neighbors.</p>
+            </article>
+            <article>
+              <span class="principle-number">02 / TRUST</span>
+              <h3>Community first</h3>
+              <p>Membership and role-based tools help groups look after their space.</p>
+            </article>
+            <article>
+              <span class="principle-number">03 / STEWARDSHIP</span>
+              <h3>Use what we have</h3>
+              <p>Borrowing makes underused household and outdoor items useful again.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-green" id="team" aria-labelledby="team-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The people behind it</p>
+              <h2 id="team-title">Three builders, one neighborly idea.</h2>
+            </div>
+            <p>
+              Our team works in short feature branches, reviews changes together,
+              and checks in weekly with our advisor, Professor Norman.
+            </p>
+          </div>
+          <div class="team-grid">
+            <article class="team-member">
+              <div class="member-topline">
+                <span class="member-mark" aria-hidden="true">BL</span>
+                <div>
+                  <h3>Bryn Lamppa</h3>
+                  <p class="member-role">Database context · Supabase migration · Testing</p>
+                </div>
+              </div>
+              <p>
+                Bryn has worked on the database context and the migration from
+                Azure to Supabase. Bryn also contributes automated client tests
+                that exercise the app with mocked server responses.
+              </p>
+            </article>
+            <article class="team-member">
+              <div class="member-topline">
+                <span class="member-mark" aria-hidden="true">GG</span>
+                <div>
+                  <h3>Gregory Goodfellow</h3>
+                  <p class="member-role">Authentication · Client experience · Testing</p>
+                </div>
+              </div>
+              <p>
+                Gregory has focused on the sign-in and account creation
+                experience, including the login and signup screens. He has also
+                built automated client tests using mocked server behavior.
+              </p>
+            </article>
+            <article class="team-member">
+              <div class="member-topline">
+                <span class="member-mark" aria-hidden="true">JF</span>
+                <div>
+                  <h3>Jacob Foote</h3>
+                  <p class="member-role">Supabase · Database design · Access policies</p>
+                </div>
+              </div>
+              <p>
+                Jacob established the Supabase project and its database
+                foundation, including schema, database functions, and Row Level
+                Security policies. His work also includes storage configuration
+                and the client database service.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="code" aria-labelledby="code-title">
+        <div class="section-inner work-grid">
+          <div class="work-copy">
+            <p class="eyebrow">Built for real communities</p>
+            <h2 id="code-title">From a campus app to a shared neighborhood space.</h2>
+            <p>
+              The mobile client is built with React Native and Expo. Supabase
+              provides authentication, database access, and shared storage. The
+              current work adds community discovery and membership alongside
+              item listings, bookmarks, and conversations.
+            </p>
+            <ul class="tech-list" aria-label="Technology stack">
+              <li>React Native</li>
+              <li>Expo</li>
+              <li>TypeScript</li>
+              <li>Supabase</li>
+            </ul>
+          </div>
+          <ul class="resource-list" aria-label="Project code repositories">
+            <li>
+              <a class="resource-link" href="https://github.com/calvin-cs262-fall2025-teamG/Client">
+                <strong>Mobile client</strong>
+                <span>React Native, Expo, TypeScript, and Supabase integration</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://github.com/calvin-cs262-fall2025-teamG/Service">
+                <strong>Service repository</strong>
+                <span>Backend and service-side project code</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://github.com/calvin-cs262-fall2025-teamG/Project">
+                <strong>Project repository</strong>
+                <span>Reports, presentation materials, design models, and this website</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-blue" id="report" aria-labelledby="report-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Project record</p>
+              <h2 id="report-title">The work, in full.</h2>
+            </div>
+            <p>
+              Read the current report, follow the design as it evolved, or open
+              the presentation materials used to share the project.
+            </p>
+          </div>
+          <div class="materials-grid" id="materials">
+            <article class="material">
+              <span class="material-label">Report</span>
+              <h3>Milestone 3 report</h3>
+              <p>
+                The complete project report, including the updated vision,
+                norms, success criteria, process, and results.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/calvin-cs262-fall2025-teamG/Project/blob/main/Senior_Project/Milestone_3_Project_Report.md"
+              >
+                Read the report <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+            <article class="material">
+              <span class="material-label">Presentation</span>
+              <h3>Status presentation</h3>
+              <p>
+                The team's presentation on the problem, vision, app walkthrough,
+                accomplishments, and next steps.
+              </p>
+              <a class="text-link" href="Hey%20Neighbor%20_Presentation.pdf" target="_blank" rel="noreferrer">
+                Open presentation <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+            <article class="material">
+              <span class="material-label">Design archive</span>
+              <h3>Interface models</h3>
+              <p>
+                Early app screens and the updated direction for community-based
+                borrowing and conversation.
+              </p>
+              <a class="text-link" href="#design-gallery">
+                Browse the models <span aria-hidden="true">↓</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="design-gallery" aria-labelledby="design-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Design archive</p>
+              <h2 id="design-title">A look at the product taking shape.</h2>
+            </div>
+            <p>
+              The models show the shift from a campus item-browsing app toward
+              member-created communities and shared requests.
+            </p>
+          </div>
+          <div class="gallery">
+            <figure>
+              <a href="UI_Documents/ui_new.png">
+                <img
+                  src="UI_Documents/ui_new.png"
+                  alt="Updated interface model with a neighborhood item discovery screen and community discussion"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>Updated direction: community item discovery and neighborhood conversation.</figcaption>
+            </figure>
+            <figure>
+              <a href="UI_Documents/ui_model.png">
+                <img
+                  src="UI_Documents/ui_model.png"
+                  alt="Original interface model showing home, search, item information, bookmarks, profile, chat, and listing screens"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>Original app model and core borrowing flows.</figcaption>
+            </figure>
+            <figure>
+              <a href="UI_Documents/UI_model_draft2.jpg">
+                <img
+                  src="UI_Documents/UI_model_draft2.jpg"
+                  alt="Project design slide contrasting the campus app with its future community-focused direction"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>Design transition from campus sharing to broader communities.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="resources" aria-labelledby="resources-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Research & useful links</p>
+              <h2 id="resources-title">Context for sharing well.</h2>
+            </div>
+            <p>
+              Related models helped us define what makes Hey, Neighbor! different:
+              borrowing within chosen communities, without transaction fees.
+            </p>
+          </div>
+          <ul class="resource-list" aria-label="Research and project resources">
+            <li>
+              <a class="resource-link" href="https://buynothingproject.org/about" target="_blank" rel="noreferrer">
+                <strong>Buy Nothing Project · About</strong>
+                <span>A community gift economy and a useful comparison for free local sharing</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://www.facebook.com/help/1889067784738765" target="_blank" rel="noreferrer">
+                <strong>Facebook Marketplace · How it works</strong>
+                <span>Background on a nearby buy-and-sell alternative</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://www.yoodlize.com/" target="_blank" rel="noreferrer">
+                <strong>Yoodlize</strong>
+                <span>A peer-to-peer rental service for comparing transaction-based models</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://supabase.com/docs" target="_blank" rel="noreferrer">
+                <strong>Supabase documentation</strong>
+                <span>Authentication, database, storage, and access-control platform used by the app</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-paper" aria-label="Department link">
+        <div class="section-inner department-band">
+          <p>Made for communities that share.</p>
+          <a href="https://computing.calvin.edu/" target="_blank" rel="noreferrer">
+            Calvin University · Department of Computer Science <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Hey, Neighbor! · A community borrowing project</p>
+        <p>Team project · Calvin University · 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>
