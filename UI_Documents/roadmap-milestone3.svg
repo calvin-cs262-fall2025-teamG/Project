@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Hey, Neighbor! project roadmap</title>
+  <desc id="description">Today, communities have been added to the app. Next, local church members will participate in live user testing.</desc>
+  <rect width="1600" height="900" fill="#f6f2e9"/>
+  <path d="M0 0h1600v12H0z" fill="#2f684d"/>
+
+  <text x="100" y="110" fill="#2f684d" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">HEY, NEIGHBOR!  /  PROJECT ROADMAP</text>
+  <text x="100" y="205" fill="#29271f" font-family="Georgia, serif" font-size="72">Where we are headed</text>
+  <path d="M100 245h1400" stroke="#d8d1c4" stroke-width="2"/>
+
+  <g>
+    <text x="120" y="335" fill="#b94118" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TODAY</text>
+    <text x="120" y="425" fill="#29271f" font-family="Georgia, serif" font-size="58">Communities added</text>
+    <text x="120" y="485" fill="#69665d" font-family="Arial, sans-serif" font-size="25">Community creation, item listings, and messaging</text>
+    <path d="M120 535h560" stroke="#b6c8b7" stroke-width="2"/>
+
+    <g transform="translate(120 585)">
+      <rect x="0" y="0" width="166" height="190" fill="#dce8dd"/>
+      <path d="M38 116h90v54H38zM51 83l32-26 32 26v33H51z" fill="#e85d2a" stroke="#29271f" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M82 170v-30h22v30M135 90h32v80h-32z" fill="#2f684d" stroke="#29271f" stroke-width="5"/>
+      <circle cx="151" cy="70" r="26" fill="#8dab79" stroke="#29271f" stroke-width="5"/>
+      <text x="205" y="66" fill="#29271f" font-family="Arial, sans-serif" font-size="23" font-weight="700">Built for chosen communities</text>
+      <text x="205" y="108" fill="#69665d" font-family="Arial, sans-serif" font-size="20">Neighbors can create groups,</text>
+      <text x="205" y="139" fill="#69665d" font-family="Arial, sans-serif" font-size="20">share items, and coordinate directly.</text>
+    </g>
+  </g>
+
+  <g>
+    <path d="M735 520h110m-35-35 35 35-35 35" fill="none" stroke="#e85d2a" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+
+  <g>
+    <text x="900" y="335" fill="#2f684d" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">NEXT</text>
+    <text x="900" y="425" fill="#29271f" font-family="Georgia, serif" font-size="58">Live user testing</text>
+    <text x="900" y="485" fill="#69665d" font-family="Arial, sans-serif" font-size="25">Put the app in neighbors' hands and learn from use</text>
+    <path d="M900 535h560" stroke="#e7b9a2" stroke-width="2"/>
+
+    <g transform="translate(900 585)">
+      <rect x="0" y="0" width="166" height="190" fill="#f5dfc9"/>
+      <circle cx="83" cy="74" r="35" fill="#e85d2a" stroke="#29271f" stroke-width="5"/>
+      <path d="M22 170c3-44 24-67 61-67s58 23 61 67" fill="#d7a47f" stroke="#29271f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M126 45l13 13 24-27" fill="none" stroke="#2f684d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="205" y="66" fill="#29271f" font-family="Arial, sans-serif" font-size="23" font-weight="700">Local church testing</text>
+      <text x="205" y="108" fill="#69665d" font-family="Arial, sans-serif" font-size="20">Professor Norman's wife and her</text>
+      <text x="205" y="139" fill="#69665d" font-family="Arial, sans-serif" font-size="20">church will test and give feedback.</text>
+    </g>
+  </g>
+
+  <text x="100" y="850" fill="#69665d" font-family="Arial, sans-serif" font-size="16">HEY, NEIGHBOR!  ·  MILESTONE 3</text>
+  <text x="1500" y="850" text-anchor="end" fill="#69665d" font-family="Arial, sans-serif" font-size="16">COMMUNITY  →  LIVE TESTING</text>
+</svg>
